@@ -1,0 +1,23 @@
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10, 14, 26, 0.85); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color); height: 70px;
+}
+.navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.navbar-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--text-primary) !important; }
+.brand-icon { color: var(--accent); font-size: 1.8rem; }
+.navbar-links { display: flex; align-items: center; gap: 8px; }
+.navbar-links a { padding: 8px 16px; border-radius: var(--radius-sm); color: var(--text-secondary); font-weight: 500; font-size: 0.9rem; transition: all var(--transition); }
+.navbar-links a:hover, .navbar-links a.active { color: var(--accent); background: var(--accent-glow); }
+.navbar-actions { display: flex; align-items: center; gap: 12px; }
+.cart-btn { position: relative; padding: 10px; color: var(--text-secondary); font-size: 1.2rem; transition: color var(--transition); }
+.cart-btn:hover { color: var(--accent); }
+.cart-badge { position: absolute; top: 2px; right: 0; background: var(--accent); color: white; font-size: 0.65rem; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.user-info { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 0.85rem; padding: 6px 12px; background: var(--bg-card); border-radius: var(--radius-sm); border: 1px solid var(--border-color); }
+.mobile-toggle { display: none; background: none; border: none; color: var(--text-primary); font-size: 1.5rem; cursor: pointer; }
+@media (max-width: 768px) {
+  .mobile-toggle { display: block; }
+  .navbar-links, .navbar-actions { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--bg-secondary); padding: 16px; flex-direction: column; border-bottom: 1px solid var(--border-color); }
+  .navbar-links.open, .navbar-actions.open { display: flex; }
+  .navbar-actions.open { top: auto; border-top: 1px solid var(--border-color); }
+}
